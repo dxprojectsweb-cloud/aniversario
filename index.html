@@ -1,0 +1,606 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dos años de nosotros</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+  /* Layout: una sola noche oscura. Cabezal con luna, espiral y destellos; una línea de tiempo con las
+     fotos como copias pegadas, cada fecha escrita a mano; y al final un mazo de cinco cartas, una por
+     cada color favorito de ella (morado, verde, rojo, azul y negro). Look único y oscuro a propósito. */
+  :root {
+    color-scheme: dark;
+    --bg: #0C0A10;
+    --bg2: #151022;
+    --ink: #F1ECF6;
+    --muted: #B6A9C6;
+    --line: #2E2543;
+    --purple: #A07BFF;
+    --green: #8EE05A;
+    --red: #F0445B;
+    --blue: #6CB6FF;
+    --frame: #F3EEF7;
+    --frame-ink: #261C33;
+    --frame-accent: #6B3FD4;
+    --shadow: rgba(0, 0, 0, 0.55);
+    --font-display: "Almendra", Georgia, "Times New Roman", serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    box-sizing: border-box;
+    max-width: 680px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Cabezal */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 3.2rem) 3.8rem;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: repeating-linear-gradient(90deg, rgba(160, 123, 255, 0.10) 0 18px, transparent 18px 36px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  }
+  .hero-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .moon {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 1.6rem);
+    right: max(20px, env(safe-area-inset-right, 0px));
+    width: 92px;
+    filter: drop-shadow(0 0 16px rgba(160, 123, 255, 0.55));
+  }
+  .swirl {
+    position: absolute;
+    right: -26px;
+    bottom: -18px;
+    width: 170px;
+    opacity: 0.3;
+  }
+  .spark { position: absolute; width: 18px; height: 18px; animation: twinkle 3.6s ease-in-out infinite; }
+  .s1 { top: 22%; left: 58%; width: 14px; height: 14px; color: var(--ink); }
+  .s2 { top: 48%; left: 90%; width: 20px; height: 20px; color: var(--green); animation-delay: 0.8s; }
+  .s3 { top: 70%; left: 62%; width: 12px; height: 12px; color: var(--blue); animation-delay: 1.6s; }
+  .s4 { top: 36%; left: 6%; width: 10px; height: 10px; color: var(--red); animation-delay: 2.2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .spark { animation: none; opacity: 0.8; } }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    line-height: 1.2;
+    color: var(--purple);
+  }
+  h1 {
+    margin: 0.2em 0 0.3em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 15vw, 5.6rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .sub { margin: 0; max-width: 30ch; font-size: 1.1rem; color: var(--muted); }
+  .sub time { color: var(--ink); font-weight: 500; }
+  .hint {
+    margin: 1.4rem 0 0;
+    font-family: var(--font-hand);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--green);
+  }
+
+  /* Línea de tiempo */
+  .timeline-section { padding-block: 3.2rem 2rem; }
+  h2 {
+    margin: 0 0 1.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  ol.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 28px;
+    border-left: 2px solid var(--line);
+  }
+  .entry { --c: var(--purple); position: relative; padding-bottom: 2.4rem; }
+  .entry:nth-child(4n + 2) { --c: var(--green); }
+  .entry:nth-child(4n + 3) { --c: var(--red); }
+  .entry:nth-child(4n + 4) { --c: var(--blue); }
+  .entry::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    left: -35px;
+    top: 0.7rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--c);
+    background: var(--c);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .entry.photo::before { background: var(--bg); }
+  .when {
+    display: block;
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--c);
+  }
+  h3 {
+    margin: 0.1rem 0 0.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .entry p { margin: 0; max-width: 52ch; color: var(--muted); }
+
+  /* Fotos */
+  .print {
+    box-sizing: border-box;
+    margin: 0.9rem 0 0;
+    width: 100%;
+    max-width: 340px;
+    padding: 0.6rem 0.6rem 0.9rem;
+    background: var(--frame);
+    color: var(--frame-ink);
+    border-radius: 2px;
+    box-shadow: 0 10px 26px var(--shadow);
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .entry.photo .print { margin-top: 0; }
+  .print.wide { max-width: 460px; }
+  .print.square { max-width: 400px; }
+  .print.tall { max-width: 280px; }
+  .print img { display: block; width: 100%; height: auto; background: #D8CCE6; }
+  .print figcaption { display: grid; gap: 0.05rem; margin-top: 0.55rem; }
+  .print time {
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+    line-height: 1.15;
+    color: var(--frame-accent);
+  }
+  .print figcaption span { font-size: 0.92rem; line-height: 1.4; color: var(--frame-ink); }
+  .t1 { --tilt: -1.2deg; }
+  .t2 { --tilt: 0.9deg; }
+  .t3 { --tilt: -0.6deg; }
+  .t4 { --tilt: 1.3deg; }
+
+  /* Cartas */
+  .deck-section { background: var(--bg2); padding-block: 3.4rem 3.2rem; }
+  .lead { margin: -0.6rem 0 1.4rem; max-width: 46ch; color: var(--muted); }
+  .deck {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 14px 4px 26px;
+    margin: 0 -4px;
+    scrollbar-width: thin;
+  }
+  .card {
+    --g1: #7B4DEB; --g2: #381A8A; --cd: #5B2FC9;
+    flex: 0 0 min(72vw, 250px);
+    aspect-ratio: 5 / 7;
+    scroll-snap-align: center;
+    perspective: 900px;
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .card.green { --g1: #2FA24A; --g2: #11502A; --cd: #1D7A38; }
+  .card.red { --g1: #D8334A; --g2: #741026; --cd: #B3223A; }
+  .card.blue { --g1: #3C8CF0; --g2: #153C8C; --cd: #1F5FC4; }
+  .card.black { --g1: #2C2438; --g2: #07050B; --cd: #3A2E4D; }
+  .card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 16px; }
+  .inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card.is-flipped .inner { transform: rotateY(180deg); }
+  @media (prefers-reduced-motion: reduce) { .inner { transition: none; } }
+  .face {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-radius: 14px;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 12px 28px var(--shadow);
+  }
+  .front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 18px 20px;
+    background: radial-gradient(circle at 30% 18%, var(--g1), var(--g2));
+    color: #FFFFFF;
+  }
+  .front::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .front svg.symbol { width: 44%; height: auto; margin-block: auto; color: #FFFFFF; }
+  .front .ctitle {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 20px 20px;
+    background: var(--frame);
+    color: var(--frame-ink);
+    border: 3px solid var(--cd);
+  }
+  .back .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cd);
+  }
+  .back .vale { font-size: 1.04rem; line-height: 1.5; }
+  .back .hand { font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; color: var(--frame-accent); }
+  .deck-nav { display: flex; gap: 12px; }
+  .deck-nav button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid var(--purple);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .deck-nav button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .note { margin: 1.4rem 0 0; max-width: 46ch; font-size: 0.95rem; color: var(--muted); }
+
+  /* Cierre */
+  .finale { padding-block: 3.6rem 1rem; text-align: center; }
+  .sign {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+    line-height: 1.1;
+    color: var(--purple);
+    text-wrap: balance;
+  }
+  footer { padding-block: 1.6rem 3rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+
+  @media (min-width: 720px) {
+    .entry.photo:nth-of-type(even) .print { margin-left: 3rem; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 100 100"><path fill="#C7B2FF" d="M62 8A44 44 0 1 0 62 92A42 42 0 0 1 62 8Z"/></svg>
+    <svg class="swirl" viewBox="0 0 120 120"><path fill="none" stroke="#8EE05A" stroke-width="2.2" stroke-linecap="round" d="M60 60A4 4 0 0 1 68 60A8 8 0 0 1 52 60A12 12 0 0 1 76 60A16 16 0 0 1 44 60A20 20 0 0 1 84 60A24 24 0 0 1 36 60A28 28 0 0 1 92 60A32 32 0 0 1 28 60A36 36 0 0 1 100 60A40 40 0 0 1 20 60A44 44 0 0 1 108 60A48 48 0 0 1 12 60"/></svg>
+    <svg class="spark s1"><use href="#spark"/></svg>
+    <svg class="spark s2"><use href="#spark"/></svg>
+    <svg class="spark s3"><use href="#spark"/></svg>
+    <svg class="spark s4"><use href="#spark"/></svg>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Para vos, mi amor</p>
+    <h1>Dos años de nosotros</h1>
+    <p class="sub">730 días desde la noche del <time datetime="2024-12-06">6 de diciembre de 2024</time>.</p>
+    <p class="hint">Al final hay una sorpresa.</p>
+  </div>
+</header>
+
+<main>
+  <section class="timeline-section">
+    <div class="wrap">
+      <h2>Estos dos años</h2>
+      <ol class="timeline">
+
+        <li class="entry">
+          <time class="when" datetime="2024-12-06">6 de diciembre de 2024</time>
+          <h3>Nos conocimos</h3>
+          <p>Tu cumpleaños, una salida a un boliche y vos con un vestido blanco. Después, una caminata de la mano hasta el centro.</p>
+        </li>
+
+        <li class="entry">
+          <time class="when" datetime="2025-01-06">6 de enero de 2025</time>
+          <h3>Lo hicimos oficial</h3>
+          <p>En tu casa.</p>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t1">
+            <img src="img/2025-01-11.jpg" width="506" height="900" loading="lazy" alt="Ustedes dos sentados juntos en una reposera, besándose, en un patio">
+            <figcaption><time datetime="2025-01-11">11 de enero de 2025</time><span>Cinco días después de hacerlo oficial</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry">
+          <time class="when" datetime="2025-02-06">6 de febrero de 2025</time>
+          <h3>Te presenté a mi familia</h3>
+          <p>El día de mi cumpleaños.</p>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t2">
+            <img src="img/2025-03-08.jpg" width="675" height="900" loading="lazy" alt="Un beso, la foto salió movida">
+            <figcaption><time datetime="2025-03-08">8 de marzo de 2025</time><span>Salió movida. La dejo igual.</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t3">
+            <img src="img/2025-03-09.jpg" width="675" height="900" loading="lazy" alt="Ustedes abrazados y sonriendo junto a una mesa de billar">
+            <figcaption><time datetime="2025-03-09">9 de marzo de 2025</time><span>Una tarde de billar</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print tall t4">
+            <img src="img/2025-03-26.jpg" width="405" height="900" loading="lazy" alt="Un abrazo en el pasillo de un instituto">
+            <figcaption><time datetime="2025-03-26">26 de marzo de 2025</time><span>A la salida de tu terciario</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry">
+          <time class="when" datetime="2025-04-30">Abril de 2025</time>
+          <h3>Te viniste a vivir conmigo</h3>
+          <p>Una decisión linda y difícil a la vez.</p>
+          <figure class="print t1">
+            <img src="img/2025-04-30.jpg" width="507" height="900" loading="lazy" alt="Selfie en el espejo del baño, él la abraza por detrás y le da un beso en el cuello">
+            <figcaption><time datetime="2025-04-30">30 de abril de 2025</time><span>Primer día viviendo juntos</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t2">
+            <img src="img/2025-05-09.jpg" width="506" height="900" loading="lazy" alt="Selfie de los dos en un colectivo, con mucha luz de sol">
+            <figcaption><time datetime="2025-05-09">9 de mayo de 2025</time><span>En el colectivo</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t3">
+            <img src="img/2025-07-13.jpg" width="507" height="900" loading="lazy" alt="Selfie en un espejo durante una noche de salida, ella con top verde y él con camisa blanca">
+            <figcaption><time datetime="2025-07-13">13 de julio de 2025</time><span>Salida a un boliche</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t4">
+            <img src="img/2025-12-25.jpg" width="506" height="900" loading="lazy" alt="Selfie en el espejo, ella con un vestido blanco y él abrazándola por detrás">
+            <figcaption><time datetime="2025-12-25">Navidad de 2025</time><span>Segunda Navidad juntos</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print wide t1">
+            <img src="img/2025-12-29.jpg" width="900" height="506" loading="lazy" alt="Selfie de los dos dentro de un auto">
+            <figcaption><time datetime="2025-12-29">29 de diciembre de 2025</time><span>En el auto</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t2">
+            <img src="img/2026-01-28.jpg" width="675" height="900" loading="lazy" alt="Los dos posando detrás de una moto nueva en una concesionaria">
+            <figcaption><time datetime="2026-01-28">28 de enero de 2026</time><span>Sacamos la moto</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry">
+          <time class="when" datetime="2026-06-24">24 de junio de 2026</time>
+          <h3>El golpe más duro</h3>
+          <p>El choque en la moto. Cada uno volvió con su familia. Dolió.</p>
+        </li>
+
+        <li class="entry">
+          <time class="when">2026</time>
+          <h3>Jujuy</h3>
+          <p>Viajamos con mi hermana. Fue hermoso.</p>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print t3">
+            <img src="img/2026-08-01.jpg" width="506" height="900" loading="lazy" alt="Un beso de noche, con luces de fondo">
+            <figcaption><time datetime="2026-08-01">1 de agosto de 2026</time><span>Un beso de noche</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry photo">
+          <figure class="print square t4">
+            <img src="img/2026-08-08.jpg" width="900" height="870" loading="lazy" alt="Selfie de los dos sonriendo, ella de vestido verde y él con camisa negra">
+            <figcaption><time datetime="2026-08-08">8 de agosto de 2026</time><span>Tan bien juntos</span></figcaption>
+          </figure>
+        </li>
+
+        <li class="entry">
+          <time class="when" datetime="2026-12-05">5 de diciembre de 2026</time>
+          <h3>Una tarde entera pensando en tu futuro</h3>
+          <p>Mirando qué carrera podés estudiar. Quiero verte cumplir cada una de tus metas.</p>
+        </li>
+
+        <li class="entry">
+          <time class="when" datetime="2026-12-06">6 de diciembre de 2026</time>
+          <h3>Hoy</h3>
+          <p>Dos años. Elegirnos otra vez.</p>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section class="deck-section" aria-labelledby="sorpresa">
+    <div class="wrap">
+      <h2 id="sorpresa">Cinco cartas para vos</h2>
+      <p class="lead">Deslizá y tocá cada carta para darla vuelta.</p>
+
+      <div class="deck" id="deck" role="group" aria-label="Mazo de cinco cartas">
+
+        <button type="button" class="card" aria-pressed="false">
+          <span class="inner">
+            <span class="face front">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+              <span class="ctitle">Películas por ver</span>
+            </span>
+            <span class="face back">
+              <span class="tag">Vale por</span>
+              <span class="vale">Una maratón de películas: una de Tim Burton y una de Disney, las que elijas vos. Yo llevo el pochoclo.</span>
+              <span class="hand">con todo mi amor</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="card green" aria-pressed="false">
+          <span class="inner">
+            <span class="face front">
+              <svg class="symbol" viewBox="0 0 120 120" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M60 60A4 4 0 0 1 68 60A8 8 0 0 1 52 60A12 12 0 0 1 76 60A16 16 0 0 1 44 60A20 20 0 0 1 84 60A24 24 0 0 1 36 60A28 28 0 0 1 92 60A32 32 0 0 1 28 60A36 36 0 0 1 100 60A40 40 0 0 1 20 60A44 44 0 0 1 108 60A48 48 0 0 1 12 60"/></svg>
+              <span class="ctitle">Lugares por conocer</span>
+            </span>
+            <span class="face back">
+              <span class="tag">Vale por</span>
+              <span class="vale">Una salida a un lugar nuevo, elegido por vos. Vamos de la mano, como en aquella primera caminata.</span>
+              <span class="hand">con todo mi amor</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="card red" aria-pressed="false">
+          <span class="inner">
+            <span class="face front">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="ctitle">Abrazos por darnos</span>
+            </span>
+            <span class="face back">
+              <span class="tag">Vale por</span>
+              <span class="vale">Un abrazo largo, de los que arreglan el día. Se puede cobrar en cualquier momento.</span>
+              <span class="hand">con todo mi amor</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="card blue" aria-pressed="false">
+          <span class="inner">
+            <span class="face front">
+              <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
+              <span class="ctitle">Canciones por cantar</span>
+            </span>
+            <span class="face back">
+              <span class="tag">Vale por</span>
+              <span class="vale">Cantar juntos la canción que elijas, aunque no nos la sepamos entera.</span>
+              <span class="hand">con todo mi amor</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="card black" aria-pressed="false">
+          <span class="inner">
+            <span class="face front">
+              <svg class="symbol" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M62 8A44 44 0 1 0 62 92A42 42 0 0 1 62 8Z"/></svg>
+              <span class="ctitle">Tus metas</span>
+            </span>
+            <span class="face back">
+              <span class="tag">Vale por</span>
+              <span class="vale">Otra tarde entera para mirar tus proyectos y pensar cómo cumplir cada uno.</span>
+              <span class="hand">con todo mi amor</span>
+            </span>
+          </span>
+        </button>
+
+      </div>
+
+      <div class="deck-nav">
+        <button type="button" id="prev" aria-label="Carta anterior">&larr;</button>
+        <button type="button" id="next" aria-label="Carta siguiente">&rarr;</button>
+      </div>
+      <p class="note">Cada vale se cobra cuando quieras. Solo tenés que pedirlo.</p>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="wrap">
+      <p class="sign">Feliz aniversario, mor.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">6 de diciembre de 2024 · 6 de diciembre de 2026</div>
+</footer>
+
+<script>
+  (function () {
+    var deck = document.getElementById('deck');
+    var cards = Array.prototype.slice.call(deck.querySelectorAll('.card'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      });
+    });
+    function step(dir) {
+      var w = cards[0].getBoundingClientRect().width + 16;
+      deck.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    document.getElementById('prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('next').addEventListener('click', function () { step(1); });
+    deck.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+  })();
+</script>
+
+</body></html>
